@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full w-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FAB HAUS — Architecture, Interiors, Pre-Fab & Modular. Precision-built spaces from concept to completion.">
+  <meta property="og:title" content="FAB HAUS — Architecture & Prefabrication">
+  <meta property="og:description" content="Architecture, Interiors, Pre-Fab & LGSF, Modular. Precision-built from concept to completion.">
+  <meta property="og:type" content="website">
+  <title>FAB HAUS — Architecture & Prefabrication</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Josefin Sans"', 'system-ui', 'sans-serif'],
+            sans:  ['"Josefin Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            /* Brand Palette: #94313b · #ffffff · #000000 · #7f7f7f */
+            ivory:    '#FFFFFF',   /* pure white                             */
+            charcoal: '#000000',   /* pure black                             */
+            obsidian: '#000000',   /* pure black                             */
+            panel:    '#000000',   /* left-panel gradient start              */
+            muted:    '#7F7F7F',   /* brand neutral grey                     */
+            gold:     '#94313B',   /* brand burgundy accent                  */
+            crimson:  '#94313B',   /* brand burgundy — CTAs & highlights     */
+            ash:      '#7F7F7F',   /* brand neutral grey                     */
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ─────────────────────────────────────────
+       THEME VARIABLES (DARK & LIGHT MODE)
+    ───────────────────────────────────────── */
+    :root {
+      /* Dark Mode — Pure Black (#000000) · Pure White (#ffffff) · Grey (#7f7f7f) · Burgundy (#94313b) */
+      --bg-page:        #000000;
+      --bg-header:      rgba(0, 0, 0, 0.94);
+      --bg-mobile:      rgba(0, 0, 0, 0.98);
+      --bg-cta:         rgba(0, 0, 0, 0.85);
+      --bg-ribbon:      linear-gradient(90deg, #7A262E 0%, #94313B 50%, #7A262E 100%);
+      --text-ribbon:    #FFFFFF;
+      --text-primary:   #FFFFFF;
+      --text-secondary: rgba(255, 255, 255, 0.88);
+      --text-muted:     #A3A3A3;
+      --accent-brand:   #94313B;
+      --accent-grey:    #7F7F7F;
+      --logo-fg:        #FFFFFF;
+      --border-subtle:  rgba(127, 127, 127, 0.35);
+      --border-nav-btn: rgba(127, 127, 127, 0.55);
+      --underline-bg:   #94313B;
+      --texture-overlay: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+      --scrim-left:     linear-gradient(90deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.78) 24%, rgba(0,0,0,0.42) 44%, rgba(0,0,0,0.08) 62%, transparent 78%);
+      --scrim-bottom:   linear-gradient(0deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.34) 26%, transparent 50%);
+      --text-shadow-hero: 0 2px 24px rgba(0,0,0,0.70), 0 1px 4px rgba(0,0,0,0.45);
+    }
+
+    [data-theme="light"] {
+      /* Light Mode — Pure White (#ffffff) · Pure Black (#000000) · Grey (#7f7f7f) · Burgundy (#94313b) */
+      --bg-page:        #FFFFFF;
+      --bg-header:      rgba(255, 255, 255, 0.96);
+      --bg-mobile:      rgba(255, 255, 255, 0.98);
+      --bg-cta:         rgba(255, 255, 255, 0.92);
+      --bg-ribbon:      linear-gradient(90deg, #7A262E 0%, #94313B 50%, #7A262E 100%);
+      --text-ribbon:    #FFFFFF;
+      --text-primary:   #000000;
+      --text-secondary: #1A1A1A;
+      --text-muted:     #7F7F7F;
+      --accent-brand:   #94313B;
+      --accent-grey:    #7F7F7F;
+      --logo-fg:        #000000;
+      --border-subtle:  rgba(127, 127, 127, 0.28);
+      --border-nav-btn: rgba(127, 127, 127, 0.55);
+      --underline-bg:   #94313B;
+      --texture-overlay: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      --scrim-left:     linear-gradient(90deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.84) 24%, rgba(255,255,255,0.50) 44%, rgba(255,255,255,0.10) 62%, transparent 78%);
+      --scrim-bottom:   linear-gradient(0deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.40) 26%, transparent 50%);
+      --text-shadow-hero: 0 1px 14px rgba(255,255,255,0.70);
+    }
+
+    .theme-page {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    .theme-header {
+      background-color: var(--bg-header);
+      background-image: var(--texture-overlay);
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+    .theme-ribbon {
+      background: var(--bg-ribbon);
+      color: var(--text-ribbon);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.18);
+    }
+    .theme-mobile-menu {
+      background-color: var(--bg-mobile);
+      background-image: var(--texture-overlay);
+      color: var(--text-primary);
+    }
+    .theme-text-primary   { color: var(--text-primary); }
+    .theme-text-secondary { color: var(--text-secondary); }
+    .theme-text-muted     { color: var(--text-muted); }
+    .theme-gold           { color: var(--accent-brand); }
+    .theme-bg-gold        { background-color: var(--accent-brand); }
+    .theme-logo-fg        { fill: var(--logo-fg); transition: fill 0.35s ease; }
+
+    /* ─────────────────────────────────────────
+       SLIDE TRANSITIONS (0.5s transition)
+    ───────────────────────────────────────── */
+    .slide {
+      transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1),
+                  transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+      will-change: transform, opacity;
+    }
+    .slide.active  { opacity: 1; transform: scale(1);    pointer-events: auto; z-index: 10; }
+    .slide.inactive{ opacity: 0; transform: scale(1.03); pointer-events: none; z-index: 0;  }
+
+    /* ─────────────────────────────────────────
+       LEFT PANEL GRADIENT & BOTTOM SCRIM
+    ───────────────────────────────────────── */
+    .left-panel-gradient {
+      background: var(--scrim-left);
+      background-image: var(--scrim-left), var(--texture-overlay);
+    }
+
+    .bottom-scrim {
+      background: var(--scrim-bottom);
+    }
+
+    /* ─────────────────────────────────────────
+       MARQUEE (PROJECT.md spec)
+    ───────────────────────────────────────── */
+    @keyframes marquee-scroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 40s linear infinite;
+      will-change: transform;
+    }
+    .marquee-group {
+      display: flex;
+      flex-shrink: 0;
+      min-width: 100vw;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    /* ─────────────────────────────────────────
+       TYPOGRAPHY & TEXT EFFECTS
+    ───────────────────────────────────────── */
+    .text-scrim {
+      text-shadow: var(--text-shadow-hero);
+    }
+
+    /* Nav underline — 2px solid red bottom border on active/hover */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--underline-bg, #94313B);
+      transition: width 0.28s cubic-bezier(0.25,1,0.5,1);
+    }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link.is-active::after { width: 100%; }
+
+    /* Progress bar */
+    .progress-bar-fill {
+      transition: width 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* Project info fade-slide (fits within 0.5s slide transition) */
+    #project-title,
+    #project-category,
+    #project-year,
+    #location-text,
+    #project-excerpt {
+      transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.25,1,0.5,1);
+    }
+
+    /* Hairline separators */
+    .hairline-h { border-top:  1px solid var(--border-subtle); }
+    .hairline-v { border-left: 1px solid var(--border-subtle); }
+  </style>
+</head>
+
+<!-- ─────────────────────────────────────────
+     BODY — theme-aware, full viewport lock
+───────────────────────────────────────── -->
+<body class="h-full w-full theme-page font-sans overflow-hidden select-none">
+
+  <!-- ═══════════════════════════════════════════════════════
+       FIXED TOP BAR  (#top-bar — PROJECT.md spec)
+       Two stacked bands: solid header + marquee strip
+  ════════════════════════════════════════════════════════ -->
+  <div id="top-bar" class="fixed top-0 left-0 w-full z-50">
+
+    <!-- ── Solid textured header (Dark: textured charcoal grey | Light: crisp white) ── -->
+    <header class="w-full theme-header backdrop-blur-md
+                   px-6 md:px-10 lg:px-14
+                   grid grid-cols-[auto_1fr_auto] items-center gap-6"
+            style="height: 72px;">
+
+      <!-- Brand / Logo Lockup (Left) -->
+      <a href="#" class="group flex items-center gap-3.5 flex-shrink-0" aria-label="FAB HAUS Home">
+        <!-- FH Monogram SVG (matches brand logo; adapts F/H foreground for Dark & Light mode) -->
+        <svg class="h-11 w-auto flex-shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
+             viewBox="0 0 120 94" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- F stem & bars -->
+          <path class="theme-logo-fg"
+                d="M10 81 L10 26 Q10 6 30 6 L68 6 L68 17 L30 17 Q22 17 22 25 L22 33 L54 33 L54 44 L22 44 L22 69 Z"/>
+          <!-- H upper-right stem above roof -->
+          <path class="theme-logo-fg"
+                d="M76 6 L88 6 L88 33 L76 23 Z"/>
+          <!-- H lower pillars beneath roof -->
+          <path class="theme-logo-fg"
+                d="M44 58 L56 48 L56 79 L44 79 Z"/>
+          <path class="theme-logo-fg"
+                d="M76 48 L88 58 L88 79 L76 79 Z"/>
+          <!-- Pitched roof chevron (#94313b) -->
+          <path fill="#94313B"
+                d="M6 88 L68 15 L114 84 L68 33 Z"/>
+        </svg>
+
+        <!-- Wordmark & Tagline -->
+        <div class="flex flex-col leading-none">
+          <div class="font-sans font-normal tracking-[0.26em] text-lg md:text-[21px] theme-text-primary leading-none uppercase">
+            FAB HAUS
+          </div>
+          <div class="w-full h-px bg-[#7F7F7F]/60 my-1.5"></div>
+          <div class="flex items-center gap-1.5 text-[8.5px] md:text-[9px] tracking-[0.14em] font-semibold theme-text-primary leading-none">
+            <span>Architecture</span>
+            <span class="text-[#94313B] font-bold">|</span>
+            <span>Interiors</span>
+            <span class="text-[#94313B] font-bold">|</span>
+            <span>Prefab</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation (Center — evenly aligned) -->
+      <nav class="hidden lg:flex items-center justify-center gap-6 xl:gap-9
+                  text-[11px] tracking-[0.18em] uppercase font-medium theme-text-secondary whitespace-nowrap">
+        <a href="#"             class="nav-link is-active hover:opacity-100 transition-opacity duration-200">Home</a>
+        <a href="#projects"     class="nav-link hover:opacity-100 transition-opacity duration-200">Projects</a>
+        <a href="#architecture" class="nav-link hover:opacity-100 transition-opacity duration-200">Architecture</a>
+        <a href="#interior"     class="nav-link hover:opacity-100 transition-opacity duration-200">Interior</a>
+        <a href="#"             class="nav-link hover:opacity-100 transition-opacity duration-200">Modular</a>
+        <a href="#"             class="nav-link hover:opacity-100 transition-opacity duration-200">Pre-Fab</a>
+        <a href="#"             class="nav-link hover:opacity-100 transition-opacity duration-200">About Us</a>
+      </nav>
+
+      <!-- Right Action: Dedicated Contact CTA + Theme Toggle + Mobile Toggle -->
+      <div class="flex items-center justify-end gap-3 flex-shrink-0">
+        <a href="#contact"
+           class="hidden lg:inline-flex items-center gap-2 px-5 py-2
+                  border hover:border-crimson
+                  text-[11px] tracking-[0.22em] uppercase font-medium theme-text-primary
+                  transition-all duration-250 whitespace-nowrap group"
+           style="border-color: var(--border-nav-btn); background: var(--bg-cta);">
+          <span class="relative">
+            Contact&nbsp;Us
+            <span class="absolute bottom-[-3px] left-0 w-0 h-[2px] bg-crimson
+                         transition-all duration-300 group-hover:w-full"></span>
+          </span>
+          <span class="theme-gold group-hover:text-crimson transition-colors duration-250 text-xs leading-none">&#8594;</span>
+        </a>
+
+        <!-- Dark / Light Mode Toggle Button (Top Right) -->
+        <button id="theme-toggle"
+                type="button"
+                class="w-9 h-9 rounded-full border flex items-center justify-center
+                       theme-text-primary hover:border-crimson hover:text-crimson
+                       transition-all duration-250 focus:outline-none cursor-pointer"
+                style="border-color: var(--border-nav-btn); background: var(--bg-cta);"
+                aria-label="Toggle dark and light mode"
+                title="Switch Dark / Light Mode">
+          <!-- Sun icon (shown in Dark mode -> click for Light) -->
+          <svg id="icon-sun" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"
+                  d="M12 3v1m0 16v1m8.66-10h-1M4.34 12h-1m15.07 6.07l-.7-.7M6.34 6.34l-.7-.7m12.73 0l-.7.7M6.34 17.66l-.7.7M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <!-- Moon icon (shown in Light mode -> click for Dark) -->
+          <svg id="icon-moon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"
+                  d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+        </button>
+
+        <!-- Mobile hamburger -->
+        <button id="mobile-toggle"
+                class="lg:hidden theme-text-primary hover:text-crimson focus:outline-none p-2 transition-colors"
+                aria-label="Toggle navigation">
+          <svg id="burger-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 17h16"/>
+          </svg>
+          <svg id="close-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Brand Burgundy Looped Marquee Ribbon ── -->
+    <div class="relative w-full h-16 md:h-[72px] overflow-hidden flex items-center
+                theme-ribbon shadow-md
+                text-base md:text-lg tracking-[0.2em] uppercase font-medium whitespace-nowrap"
+         role="marquee" aria-label="Site announcements">
+      <div class="marquee-track">
+
+        <!-- Group 1 -->
+        <div class="marquee-group">
+          <span class="flex items-center gap-8 px-8"><span>Welcome to FAB HAUS — Architecture &amp; Prefabrication</span><span class="text-white/90 text-base">&#9670;</span></span>
+          <span class="flex items-center gap-8 px-8"><span>Architecture &amp; Interiors designed with intent</span><span class="text-black/75 text-base">&#9670;</span></span>
+          <span class="flex items-center gap-8 px-8"><span>Pre-Fab &amp; LGSF structures built faster</span><span class="text-white/90 text-base">&#9670;</span></span>
+          <span class="flex items-center gap-8 px-8"><span>Modular living, engineered off-site</span><span class="text-black/75 text-base">&#9670;</span></span>
+          <span class="flex items-center gap-8 px-8"><span>Explore our latest projects</span><span class="text-white/90 text-base">&#9670;</span></span>
+          <span class="flex items-center gap-8 px-8"><span>Now taking new project enquiries</span><span class="text-black/75 text-base">&#9670;</span></span>
+          <span class="flex items-center gap-8 px-8"><span>From concept to completion under one roof</span><span class="text-white/90 text-base">&#9670;</span></span>
+          <span class="flex items-center gap-8 px-8"><span>Contact us to start your project</span><span class="text-black/75 text-base">&#9670;</span></span>
+        </div>
+
+        <!-- Group 2 — identical, aria-hidden: required for seamless loop (PROJECT.md spec) -->
+        <div class="marquee-group" aria-hidden="true">
+          <span class="flex items-center gap-8 px-8"><span>Welcome to FAB HAUS — Architecture &amp; Prefabrication</span><span class="text-white/90 text-base">&#9670;</span></span>
+          <span class="flex items-center gap-8 px-8"><span>Architecture &amp; Interiors designed with intent</span><span class="text-black/75 text-base">&#9670;</span></span>
+          <span class="flex items-center gap-8 px-8"><span>Pre-Fab &amp; LGSF structures built faster</span><span class="text-white/90 text-base">&#9670;</span></span>
+          <span class="flex items-center gap-8 px-8"><span>Modular living, engineered off-site</span><span class="text-black/75 text-base">&#9670;</span></span>
+          <span class="flex items-center gap-8 px-8"><span>Explore our latest projects</span><span class="text-white/90 text-base">&#9670;</span></span>
+          <span class="flex items-center gap-8 px-8"><span>Now taking new project enquiries</span><span class="text-black/75 text-base">&#9670;</span></span>
+          <span class="flex items-center gap-8 px-8"><span>From concept to completion under one roof</span><span class="text-white/90 text-base">&#9670;</span></span>
+          <span class="flex items-center gap-8 px-8"><span>Contact us to start your project</span><span class="text-black/75 text-base">&#9670;</span></span>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- /#top-bar -->
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       MOBILE FULL-SCREEN OVERLAY MENU
+  ════════════════════════════════════════════════════════ -->
+  <div id="mobile-menu"
+       class="fixed inset-0 theme-mobile-menu z-40 flex flex-col justify-center px-10
+              transition-all duration-500 opacity-0 pointer-events-none lg:hidden">
+
+    <nav class="space-y-6 text-xl tracking-[0.22em] uppercase font-normal theme-text-primary">
+      <div><a href="#"             class="hover:text-crimson transition-colors duration-200">Home</a></div>
+      <div><a href="#projects"     class="hover:text-crimson transition-colors duration-200">Projects</a></div>
+      <div><a href="#architecture" class="hover:text-crimson transition-colors duration-200">Architecture</a></div>
+      <div><a href="#interior"     class="hover:text-crimson transition-colors duration-200">Interior</a></div>
+      <div><a href="#"             class="hover:text-crimson transition-colors duration-200">Modular</a></div>
+      <div><a href="#"             class="hover:text-crimson transition-colors duration-200">Pre-Fab</a></div>
+      <div><a href="#"             class="hover:text-crimson transition-colors duration-200">About Us</a></div>
+      <div><a href="#contact"      class="text-crimson hover:opacity-80 transition-opacity duration-200">Contact Us</a></div>
+    </nav>
+
+    <!-- Gold & red accent mark -->
+    <div class="mt-14 flex items-center gap-3">
+      <div class="w-8 h-px theme-bg-gold"></div>
+      <span class="text-[9px] tracking-[0.4em] uppercase theme-gold">Architecture &amp; Prefabrication</span>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO SLIDER  (PROJECT.md spec — full-bleed, 4 slides)
+  ════════════════════════════════════════════════════════ -->
+  <main class="relative w-full h-full min-h-screen overflow-hidden">
+
+    <!-- ───── SLIDE 01 ───── -->
+    <div class="slide active absolute inset-0 w-full h-full"
+         data-index="0"
+         data-category="Architecture &amp; Interiors"
+         data-title="The Monolith Pavilion"
+         data-location="Engadin Valley, Switzerland"
+         data-year="2024"
+         data-excerpt="A monolithic concrete form cantilevered over alpine glacial terrain, designed for minimal intervention.">
+      <div class="absolute inset-0 bg-cover bg-center"
+           style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDwBJ0c2AQfmmcBLQYMokf5JOxYDDiC51cCruvOcJHtzyh8WYULcW6P-CIhhj9xwFhBZd0fI1eJg3K7-Qwxvaq49A5aoxMT_F9vrgQNuCtPP5AwUasUuzmPSc8qwu6ROJSeulCiyZhe6LFJyL8Bjv954-oJK8Y0nf8JSD-TOrRANcd8i0fUsfrKbRWdwHSmC812-brzioK47y4211sk02nJ9v5dZGDCN7jafVPETQs');"></div>
+      <!-- KEY: left-panel gradient (white-shadows aesthetic) -->
+      <div class="left-panel-gradient absolute inset-0 pointer-events-none"></div>
+      <!-- Bottom scrim for controls legibility -->
+      <div class="bottom-scrim absolute inset-0 pointer-events-none"></div>
+    </div>
+
+    <!-- ───── SLIDE 02 ───── -->
+    <div class="slide inactive absolute inset-0 w-full h-full"
+         data-index="1"
+         data-category="Architecture &amp; Interiors"
+         data-title="Atelier Noire Residence"
+         data-location="Milan, Italy"
+         data-year="2023"
+         data-excerpt="A warm travertine penthouse where material honesty meets Milanese precision in every surface.">
+      <div class="absolute inset-0 bg-cover bg-center"
+           style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBuxMegvj4WXLjVFp0-1aF7iwu3rL8HPFA_3Ixn9Gt8CTWZp2MoAYiZA4SKFJ2NiIOkP3sci8f1xoDpMswWlr5iepTCKp1iJjP1avUrkGQuRzhui2yALlfn1GslKe7dsVWgBiyh5S9s_iIjd0cA6YKQjH-TxYGbUEXqf2lrX2_DK421UV8YFJ9Fb0NERBSN4SBKMLwrYX_pMUuiDPKSeHh67UON9rVfvrhC9lUgyuw');"></div>
+      <div class="left-panel-gradient absolute inset-0 pointer-events-none"></div>
+      <div class="bottom-scrim absolute inset-0 pointer-events-none"></div>
+    </div>
+
+    <!-- ───── SLIDE 03 ───── -->
+    <div class="slide inactive absolute inset-0 w-full h-full"
+         data-index="2"
+         data-category="Modular Solutions"
+         data-title="Komorebi Forest Sanctuary"
+         data-location="Kyoto Prefecture, Japan"
+         data-year="2024"
+         data-excerpt="Blackened-timber modular volumes set within ancient cedar forest, assembled off-site in six weeks.">
+      <div class="absolute inset-0 bg-cover bg-center"
+           style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCrpSIncSNGvC61BG7JN_DpNInTzYgt2_yV6PyjMqjjaPt2A1JqgrC_48A-guAHMoQQ2rlcw17eH_m8oita_itcOqQkFAFaCHH05_v8RCoFsS2u4rs18iVQmdFjolxUmF2DC8k-NNd6Qt4-qdV18AtqVjdfjOGRiwPI0rXcsCs_UCAu1baP33ofeBLgYTbLjcpxi3MhUFnGbZELK5eGkPCZ89-Xiu_F0KE0M0gAjYo');"></div>
+      <div class="left-panel-gradient absolute inset-0 pointer-events-none"></div>
+      <div class="bottom-scrim absolute inset-0 pointer-events-none"></div>
+    </div>
+
+    <!-- ───── SLIDE 04 ───── -->
+    <div class="slide inactive absolute inset-0 w-full h-full"
+         data-index="3"
+         data-category="Pre-Fab &amp; LGSF"
+         data-title="Aeroform Kinetic Pavilion"
+         data-location="Basel, Switzerland"
+         data-year="2023"
+         data-excerpt="A LGSF-framed public pavilion engineered for rapid deployment, structural lightness and bold presence.">
+      <div class="absolute inset-0 bg-cover bg-center"
+           style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBsZ1nX8QN7KRf1i_hnECTE3FOh9XPF3qNTW_Lix5ArQzUIUWsW8r1yo0dPhk3yY8CIiA7ceb-hSpx8ca2RNXofpAiq2IDuuRvu-ATb9tCnH9NMQ81R0xZVBHYUhwwARvaiXPLinmBhzC898mtmQhUVvWvjoRkNmSxukK9mUv_ALwFcI2slVkq5JqCDYdpQVHyb6t0vfT_4OXN15Y-fENbQNWdgpbWUcY__s2UVGlo');"></div>
+      <div class="left-panel-gradient absolute inset-0 pointer-events-none"></div>
+      <div class="bottom-scrim absolute inset-0 pointer-events-none"></div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         LEFT OVERLAY TEXT CARD
+         White-shadows: positioned upper-left over the dark panel,
+         PROJECT.md: bottom-left anchor on small screens, mid-left on desktop
+    ════════════════════════════════════════════════════════ -->
+    <div class="absolute z-20 pointer-events-none
+                left-0 top-[160px] md:top-[174px]
+                w-[85vw] md:w-[38vw] lg:w-[32vw] xl:w-[28vw]
+                px-8 md:px-12 lg:px-16
+                flex flex-col justify-start">
+
+      <!-- Category + year -->
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-6 h-px theme-bg-gold flex-shrink-0"></div>
+        <span id="project-category"
+              class="text-[10px] tracking-[0.32em] uppercase theme-gold font-semibold">
+          Architecture &amp; Interiors
+        </span>
+        <span class="w-1 h-1 rounded-full theme-bg-gold opacity-60 flex-shrink-0"></span>
+        <span id="project-year"
+              class="text-[10px] tracking-[0.22em] theme-text-secondary font-medium">
+          2024
+        </span>
+      </div>
+
+      <!-- Project title -->
+      <h1 id="project-title"
+          class="font-serif text-3xl md:text-4xl lg:text-[2.7rem] xl:text-[3.1rem]
+                 font-normal theme-text-primary tracking-[0.03em] leading-[1.08] mb-5 uppercase text-scrim">
+        The Monolith Pavilion
+      </h1>
+
+      <!-- Excerpt -->
+      <p id="project-excerpt"
+         class="text-xs md:text-[13px] theme-text-secondary font-normal leading-[1.75] tracking-[0.03em]
+                mb-6 max-w-[290px] md:max-w-none">
+        A monolithic concrete form cantilevered over alpine glacial terrain, designed for minimal intervention.
+      </p>
+
+      <!-- Location -->
+      <p class="flex items-center gap-2 mb-7">
+        <svg class="w-3.5 h-3.5 theme-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <span id="location-text"
+              class="text-[10px] tracking-[0.22em] uppercase theme-text-muted font-medium">
+          Engadin Valley, Switzerland
+        </span>
+      </p>
+
+      <!-- "KNOW MORE" style CTA -->
+      <a href="#projects"
+         class="pointer-events-auto group inline-flex items-center gap-3
+                text-[11px] tracking-[0.3em] uppercase font-semibold theme-text-primary
+                transition-colors duration-250">
+        <span class="relative">
+          Know More
+          <span class="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-crimson
+                       transition-all duration-300 group-hover:w-full"></span>
+        </span>
+        <span class="text-crimson transform transition-transform duration-300
+                     group-hover:translate-x-1.5 text-sm leading-none">&#8594;</span>
+      </a>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         BOTTOM-CENTRE: "VIEW PROJECTS" CTA  (PROJECT.md spec)
+    ════════════════════════════════════════════════════════ -->
+    <div class="absolute bottom-[3.75rem] md:bottom-[4.25rem] left-1/2 -translate-x-1/2 z-30
+                pointer-events-auto hidden md:flex flex-col items-center gap-1">
+      <a href="#projects"
+         class="group flex items-center gap-3
+                text-[10px] tracking-[0.32em] uppercase font-medium
+                theme-text-primary transition-colors duration-250">
+        <span class="relative">
+          View Projects
+          <span class="absolute bottom-[-4px] left-0 w-0 h-[2px] bg-crimson
+                       transition-all duration-300 group-hover:w-full"></span>
+        </span>
+        <span class="text-crimson transform transition-transform duration-300
+                     group-hover:translate-x-1 text-sm">&#8594;</span>
+      </a>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         BOTTOM-CENTRE: PROGRESS DOTS  (PROJECT.md spec)
+    ════════════════════════════════════════════════════════ -->
+    <div id="loading-dots"
+         class="absolute bottom-[1.1rem] md:bottom-[1.4rem] left-1/2 -translate-x-1/2 z-30
+                flex items-center gap-2.5 opacity-60 hover:opacity-100 transition-opacity duration-300"
+         aria-label="Slide change indicators">
+      <!-- Built dynamically by JS -->
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         BOTTOM-RIGHT: "See all Projects" + counter + prev/next
+         White-shadows has "See all Projects →" bottom-right.
+         PROJECT.md adds counter + prev/next buttons.
+    ════════════════════════════════════════════════════════ -->
+    <div class="absolute bottom-0 right-8 md:right-14 z-30 h-[3.5rem] md:h-[4rem]
+                flex items-center gap-5 md:gap-7 pointer-events-auto">
+
+      <!-- Slide counter (PROJECT.md spec) -->
+      <div class="flex items-center gap-1.5 text-[10px] md:text-xs tracking-[0.22em] theme-text-secondary">
+        <span id="current-slide" class="theme-gold font-semibold tabular-nums">01</span>
+        <span class="theme-gold opacity-50">/</span>
+        <span class="theme-text-muted tabular-nums">04</span>
+      </div>
+
+      <!-- Thin vertical divider -->
+      <div class="hairline-v h-5 hidden md:block"></div>
+
+      <!-- Prev / Next (PROJECT.md spec) -->
+      <div class="flex items-center gap-2">
+        <button id="prev-btn"
+                class="w-8 h-8 rounded-full border hover:border-crimson
+                       flex items-center justify-center theme-text-primary hover:text-crimson
+                       hover:bg-crimson/15 transition-all duration-250 focus:outline-none"
+                style="border-color: var(--border-nav-btn); background: var(--bg-cta);"
+                aria-label="Previous project">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <button id="next-btn"
+                class="w-8 h-8 rounded-full border hover:border-crimson
+                       flex items-center justify-center theme-text-primary hover:text-crimson
+                       hover:bg-crimson/15 transition-all duration-250 focus:outline-none"
+                style="border-color: var(--border-nav-btn); background: var(--bg-cta);"
+                aria-label="Next project">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         HAIRLINE RULE above bottom bar
+         (white-shadows has this exact line at the bottom of the hero)
+    ════════════════════════════════════════════════════════ -->
+    <div class="absolute bottom-[3.5rem] md:bottom-[4rem] left-8 md:left-14 right-8 md:right-14
+                z-20 hairline-h hidden md:block pointer-events-none"></div>
+
+
+    <!-- ═══════════════════════════════════════════════════════
+         BOTTOM PROGRESS LINE  (PROJECT.md spec — crimson)
+    ════════════════════════════════════════════════════════ -->
+    <div class="absolute bottom-0 left-0 w-full h-[2px] bg-white/[0.06] z-20">
+      <div id="progress-indicator" class="progress-bar-fill h-full bg-crimson w-1/4"></div>
+    </div>
+
+  </main><!-- /main -->
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       VANILLA JS — All interaction logic  (PROJECT.md spec)
+  ════════════════════════════════════════════════════════ -->
+  <script>
+    (function () {
+      /* ── Slide state ── */
+      const slides         = document.querySelectorAll('.slide');
+      const totalSlides    = slides.length;
+      let   currentIndex   = 0;
+      let   isTransitioning= false;
+      const SLIDE_DURATION = 3000; // 3s per slide
+
+      /* ── DOM refs ── */
+      const currentSlideEl    = document.getElementById('current-slide');
+      const projectCategoryEl = document.getElementById('project-category');
+      const projectTitleEl    = document.getElementById('project-title');
+      const projectExcerptEl  = document.getElementById('project-excerpt');
+      const locationTextEl    = document.getElementById('location-text');
+      const projectYearEl     = document.getElementById('project-year');
+      const progressIndicator = document.getElementById('progress-indicator');
+      const dotsContainer     = document.getElementById('loading-dots');
+
+      /* ── RAF timer state ── */
+      let animFrameId        = null;
+      let progressStartTime  = performance.now();
+      let elapsedBeforePause = 0;
+      let isPaused           = false;
+      let activeDotRing      = null;
+
+      /* ════════════════════════════════════
+         DOTS  (PROJECT.md spec: circular timer ring)
+      ════════════════════════════════════ */
+      function initDots() {
+        if (!dotsContainer) return;
+        dotsContainer.innerHTML = '';
+        slides.forEach((slide, idx) => {
+          const btn = document.createElement('button');
+          btn.type      = 'button';
+          btn.className = 'slide-dot relative w-5 h-5 flex items-center justify-center focus:outline-none cursor-pointer transition-transform duration-300 hover:scale-125';
+          btn.setAttribute('data-index', idx);
+          btn.setAttribute('aria-label', `Go to slide ${idx + 1}: ${slide.getAttribute('data-title')}`);
+
+          // Circumference for r=7: 2π×7 ≈ 43.98 → 44
+          const isActive = idx === currentIndex;
+          btn.innerHTML = `
+            <svg class="dot-ring-svg absolute inset-0 w-5 h-5 -rotate-90 pointer-events-none
+                        transition-opacity duration-300 ${isActive ? 'opacity-100' : 'opacity-0'}"
+                 viewBox="0 0 20 20">
+              <circle cx="10" cy="10" r="7"
+                      stroke="rgba(127,127,127,0.35)" stroke-width="1.2" fill="none"/>
+              <circle class="dot-progress-ring"
+                      cx="10" cy="10" r="7"
+                      stroke="#94313B" stroke-width="1.6" fill="none"
+                      stroke-dasharray="44" stroke-dashoffset="44"
+                      stroke-linecap="round"/>
+            </svg>
+            <span class="dot-core w-1.5 h-1.5 rounded-full transition-all duration-300
+                         ${isActive
+                           ? 'bg-crimson scale-125 shadow-[0_0_8px_rgba(148,49,59,0.9)]'
+                           : 'bg-[#7F7F7F]/60 hover:bg-ivory'}">
+            </span>
+          `;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (currentIndex !== idx && !isTransitioning) updateSlide(idx);
+          });
+          dotsContainer.appendChild(btn);
+        });
+        updateActiveDot(currentIndex);
+      }
+
+      function updateActiveDot(newIdx) {
+        if (!dotsContainer) return;
+        dotsContainer.querySelectorAll('.slide-dot').forEach((btn, idx) => {
+          const svg  = btn.querySelector('.dot-ring-svg');
+          const ring = btn.querySelector('.dot-progress-ring');
+          const core = btn.querySelector('.dot-core');
+          if (idx === newIdx) {
+            svg.classList.remove('opacity-0');
+            svg.classList.add('opacity-100');
+            core.classList.remove('bg-[#7F7F7F]/60', 'hover:bg-ivory');
+            core.classList.add('bg-crimson', 'scale-125', 'shadow-[0_0_8px_rgba(148,49,59,0.9)]');
+            activeDotRing = ring;
+            if (activeDotRing) activeDotRing.style.strokeDashoffset = '44';
+          } else {
+            svg.classList.remove('opacity-100');
+            svg.classList.add('opacity-0');
+            core.classList.remove('bg-crimson', 'scale-125', 'shadow-[0_0_8px_rgba(148,49,59,0.9)]');
+            core.classList.add('bg-[#7F7F7F]/60', 'hover:bg-ivory');
+            if (ring) ring.style.strokeDashoffset = '44';
+          }
+        });
+      }
+
+      /* ════════════════════════════════════
+         RAF PROGRESS LOOP
+      ════════════════════════════════════ */
+      function startProgressLoop() {
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        progressStartTime  = performance.now();
+        elapsedBeforePause = 0;
+
+        function loop(now) {
+          if (!isPaused && !isTransitioning) {
+            const elapsed  = (now - progressStartTime) + elapsedBeforePause;
+            const progress = Math.min(elapsed / SLIDE_DURATION, 1);
+            if (activeDotRing) {
+              activeDotRing.style.strokeDashoffset = (44 * (1 - progress)).toFixed(2);
+            }
+            if (elapsed >= SLIDE_DURATION) {
+              elapsedBeforePause = 0;
+              progressStartTime  = performance.now();
+              nextSlide();
+            }
+          }
+          animFrameId = requestAnimationFrame(loop);
+        }
+        animFrameId = requestAnimationFrame(loop);
+      }
+
+      function resetProgressTimer() {
+        elapsedBeforePause = 0;
+        progressStartTime  = performance.now();
+        if (activeDotRing) activeDotRing.style.strokeDashoffset = '44';
+      }
+
+      /* ════════════════════════════════════
+         CORE SLIDE TRANSITION  (PROJECT.md: updateSlide)
+      ════════════════════════════════════ */
+      function updateSlide(newIndex) {
+        if (isTransitioning || newIndex === currentIndex) return;
+        isTransitioning = true;
+
+        updateActiveDot(newIndex);
+        resetProgressTimer();
+
+        const curEl  = slides[currentIndex];
+        const nextEl = slides[newIndex];
+
+        // Fade out text
+        [projectTitleEl, projectCategoryEl, projectYearEl,
+         locationTextEl, projectExcerptEl].forEach(el => {
+          if (!el) return;
+          el.style.opacity   = '0';
+          el.style.transform = 'translateY(14px)';
+        });
+
+        // Update text after fade-out
+        setTimeout(() => {
+          projectTitleEl.textContent    = nextEl.getAttribute('data-title');
+          projectCategoryEl.textContent = nextEl.getAttribute('data-category');
+          locationTextEl.textContent    = nextEl.getAttribute('data-location');
+          projectYearEl.textContent     = nextEl.getAttribute('data-year');
+          if (projectExcerptEl) projectExcerptEl.textContent = nextEl.getAttribute('data-excerpt') || '';
+
+          currentSlideEl.textContent       = String(newIndex + 1).padStart(2, '0');
+          progressIndicator.style.width    = ((newIndex + 1) / totalSlides * 100) + '%';
+
+          // Fade in text
+          [projectTitleEl, projectCategoryEl, projectYearEl,
+           locationTextEl, projectExcerptEl].forEach(el => {
+            if (!el) return;
+            el.style.opacity   = '1';
+            el.style.transform = 'translateY(0)';
+          });
+        }, 200);
+
+        // Visual crossfade (0.5s transition)
+        curEl.classList.remove('active');
+        curEl.classList.add('inactive');
+        nextEl.classList.remove('inactive');
+        nextEl.classList.add('active');
+        currentIndex = newIndex;
+
+        setTimeout(() => {
+          isTransitioning = false;
+          resetProgressTimer();
+        }, 500);
+      }
+
+      function nextSlide() { updateSlide((currentIndex + 1) % totalSlides); }
+      function prevSlide() { updateSlide((currentIndex - 1 + totalSlides) % totalSlides); }
+
+      /* ── Button controls ── */
+      document.getElementById('next-btn').addEventListener('click', nextSlide);
+      document.getElementById('prev-btn').addEventListener('click', prevSlide);
+
+      /* ── Keyboard arrows (PROJECT.md spec) ── */
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft')  prevSlide();
+      });
+
+      /* ── Touch swipe (PROJECT.md spec: 50px threshold) ── */
+      let touchStartX = 0;
+      document.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+      }, { passive: true });
+      document.addEventListener('touchend', (e) => {
+        const diff = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); }
+      }, { passive: true });
+
+      /* ── Hover pause (PROJECT.md spec) ── */
+      const mainSlider = document.querySelector('main');
+      mainSlider.addEventListener('mouseenter', () => {
+        if (!isPaused) {
+          isPaused = true;
+          elapsedBeforePause += performance.now() - progressStartTime;
+        }
+      });
+      mainSlider.addEventListener('mouseleave', () => {
+        if (isPaused) {
+          isPaused = false;
+          progressStartTime = performance.now();
+        }
+      });
+
+      /* ── Tab visibility pause (PROJECT.md spec) ── */
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          if (!isPaused) {
+            isPaused = true;
+            elapsedBeforePause += performance.now() - progressStartTime;
+          }
+        } else {
+          if (isPaused && !mainSlider.matches(':hover')) {
+            isPaused = false;
+            progressStartTime = performance.now();
+          }
+        }
+      });
+
+      /* ── Mobile menu (PROJECT.md spec) ── */
+      const mobileToggle = document.getElementById('mobile-toggle');
+      const mobileMenu   = document.getElementById('mobile-menu');
+      const burgerIcon   = document.getElementById('burger-icon');
+      const closeIcon    = document.getElementById('close-icon');
+      let   mobileOpen   = false;
+
+      mobileToggle.addEventListener('click', () => {
+        mobileOpen = !mobileOpen;
+        mobileMenu.classList.toggle('opacity-0',           !mobileOpen);
+        mobileMenu.classList.toggle('pointer-events-none', !mobileOpen);
+        mobileMenu.classList.toggle('opacity-100',          mobileOpen);
+        mobileMenu.classList.toggle('pointer-events-auto',  mobileOpen);
+        burgerIcon.classList.toggle('hidden', mobileOpen);
+        closeIcon.classList.toggle('hidden',  !mobileOpen);
+      });
+
+      /* ── Dark / Light Mode Toggle ── */
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const iconSun        = document.getElementById('icon-sun');
+      const iconMoon       = document.getElementById('icon-moon');
+      const rootEl         = document.documentElement;
+
+      function applyTheme(theme) {
+        if (theme === 'light') {
+          rootEl.setAttribute('data-theme', 'light');
+          iconSun.classList.add('hidden');
+          iconMoon.classList.remove('hidden');
+        } else {
+          rootEl.removeAttribute('data-theme');
+          iconSun.classList.remove('hidden');
+          iconMoon.classList.add('hidden');
+        }
+      }
+
+      const savedTheme = localStorage.getItem('fabhaus-theme') || 'dark';
+      applyTheme(savedTheme);
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          const isLight = rootEl.getAttribute('data-theme') === 'light';
+          const nextTheme = isLight ? 'dark' : 'light';
+          applyTheme(nextTheme);
+          localStorage.setItem('fabhaus-theme', nextTheme);
+        });
+      }
+
+      /* ── Initialise ── */
+      initDots();
+      startProgressLoop();
+
+    })();
+  </script>
+
+</body>
+</html>
